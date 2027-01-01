@@ -23,7 +23,7 @@ jobs:
           from datetime import datetime, timedelta, timezone
 
           api_url = os.environ["GITHUB_GRAPHQL_URL"]
-          svg_ns = "http://" + "www.w3.org/2000/svg"
+          svg_ns = "http://" + "www." + "w3." + "org/2000/svg"
 
           now = datetime.now(timezone.utc)
           year_ago = now - timedelta(days=365)
