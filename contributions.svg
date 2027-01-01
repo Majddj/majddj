@@ -23,7 +23,7 @@ jobs:
           from datetime import datetime, timedelta, timezone
 
           api_url = os.environ["GITHUB_GRAPHQL_URL"]
-          svg_ns = "".join(map(chr, [104, 116, 116, 112, 58, 47, 47, 119, 119, 119, 46, 119, 51, 46, 111, 114, 103, 47, 50, 48, 48, 48, 47, 115, 118, 103]))
+          svg_ns = "".join(map(chr, [104, 116, 116, 112, 115, 58, 47, 47, 119, 119, 119, 46, 119, 51, 46, 111, 114, 103, 47, 50, 48, 48, 48, 47, 115, 118, 103]))
 
           now = datetime.now(timezone.utc)
           year_ago = now - timedelta(days=365)
@@ -75,6 +75,7 @@ jobs:
 
           months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
           svg = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
               f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="{svg_ns}">',
               '<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; fill: #656d76; }</style>'
           ]
