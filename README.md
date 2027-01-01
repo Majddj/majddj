@@ -26,7 +26,7 @@
 
 <div align="center">
 
-# ◈ SYSTEM PROFILE
+# SYSTEM PROFILE
 
 `DEVELOPER_ID: MAJDDJ` &nbsp; `STATUS: BUILDING` &nbsp; `LOCATION: BY`
 
@@ -55,7 +55,7 @@ interests:
 
 <div align="center">
 
-# ◈ TECHNOLOGY MATRIX
+# TECHNOLOGY MATRIX
 
 `01 / FRONTEND` &nbsp; `02 / BACKEND` &nbsp; `03 / INFRASTRUCTURE`
 
@@ -89,7 +89,7 @@ interests:
 
 <div align="center">
 
-# ◈ SELECTED PROJECTS
+# SELECTED PROJECTS
 
 `DEPLOYED IDEAS` &nbsp; `ENGINEERED SOLUTIONS`
 
@@ -99,7 +99,7 @@ interests:
 <tr>
 <td width="50%" valign="top">
 
-### ◉ HomeWork Table
+### HomeWork Table
 
 Educational PWA for organizing homework and study materials.
 
@@ -112,7 +112,7 @@ Educational PWA for organizing homework and study materials.
 </td>
 <td width="50%" valign="top">
 
-### ◉ More Experiments
+### More Experiments
 
 Explore my repositories, experiments, and development projects.
 
@@ -130,7 +130,7 @@ Explore my repositories, experiments, and development projects.
 
 <div align="center">
 
-# `07` — TERMINAL
+# TERMINAL
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2200&pause=800&color=367BF0&center=true&vCenter=true&width=600&lines=root%40majddj%3A~%23+whoami;Maksim+Korunets;root%40majddj%3A~%23+echo+%22Keep+building%22;Keep+building.;root%40majddj%3A~%23+exit" />
 
