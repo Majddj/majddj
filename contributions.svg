@@ -14,13 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate exact GitHub contribution SVG
+      - name: Generate SVG
         env:
           GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: |
           python3 - << 'EOF'
           import os, json, urllib.request
-          import xml.etree.ElementTree as ET
           from datetime import datetime, timedelta, timezone
 
           api_url = os.environ["GITHUB_GRAPHQL_URL"]
@@ -37,7 +36,6 @@ jobs:
                   weeks {
                     contributionDays {
                       color
-                      contributionCount
                       date
                     }
                   }
@@ -67,14 +65,6 @@ jobs:
           data = json.loads(urllib.request.urlopen(req).read().decode())
           weeks = data["data"]["viewer"]["contributionsCollection"]["contributionCalendar"]["weeks"]
 
-          colors_map = {
-              "#ebedf0": "#ebedf0",
-              "#9be9a8": "#9be9a8",
-              "#40c463": "#40c463",
-              "#30a14e": "#30a14e",
-              "#216e39": "#216e39"
-          }
-
           cell_size = 10
           cell_gap = 3
           step = cell_size + cell_gap
@@ -102,7 +92,7 @@ jobs:
                       last_month = m
               for d_idx, day in enumerate(week["contributionDays"]):
                   y = top_pad + d_idx * step
-                  c = colors_map.get(day["color"].lower(), day["color"])
+                  c = day["color"]
                   svg.append(f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="2" ry="2" fill="{c}" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>')
 
           svg.append('<text x="0" y="42">Mon</text>')
@@ -110,16 +100,14 @@ jobs:
           svg.append('<text x="0" y="94">Fri</text>')
           svg.append('</svg>')
 
-          content = "\n".join(svg)
-          ET.fromstring(content)
           with open("contributions.svg", "w") as f:
-              f.write(content)
+              f.write("\n".join(svg))
           EOF
 
-      - name: Commit generated SVG
+      - name: Commit SVG
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
           git add contributions.svg
-          git commit -m "chore: update contribution graph" --allow-empty
+          git commit -m "update graph" --allow-empty
           git push
