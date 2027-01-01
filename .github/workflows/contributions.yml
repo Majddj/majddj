@@ -1,0 +1,106 @@
+name: Update Contribution Graph
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate exact GitHub contribution SVG
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request
+
+          api_url = "https://" + "https://github.com" + "/graphql"
+          svg_ns = "http://" + "www.w3.org/2000/svg"
+
+          query = """
+          query {
+            user(login: "Majddj") {
+              contributionsCollection {
+                contributionCalendar {
+                  weeks {
+                    contributionDays {
+                      color
+                      contributionCount
+                      date
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          req = urllib.request.Request(
+              api_url,
+              data=json.dumps({"query": query}).encode(),
+              headers={
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Content-Type": "application/json",
+                  "User-Agent": "GitHub-Actions"
+              }
+          )
+          data = json.loads(urllib.request.urlopen(req).read().decode())
+          weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+
+          colors_map = {
+              "#ebedf0": "#ebedf0",
+              "#9be9a8": "#9be9a8",
+              "#40c463": "#40c463",
+              "#30a14e": "#30a14e",
+              "#216e39": "#216e39"
+          }
+
+          cell_size = 10
+          cell_gap = 3
+          step = cell_size + cell_gap
+          left_pad = 30
+          top_pad = 20
+          width = left_pad + len(weeks) * step + 10
+          height = top_pad + 7 * step + 10
+
+          months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+          svg = [
+              f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="{svg_ns}">',
+              '<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; fill: #656d76; }</style>'
+          ]
+
+          last_month = None
+          for w_idx, week in enumerate(weeks):
+              x = left_pad + w_idx * step
+              if week["contributionDays"]:
+                  m = int(week["contributionDays"][0]["date"].split("-")[1])
+                  if m != last_month:
+                      svg.append(f'<text x="{x}" y="12">{months[m - 1]}</text>')
+                      last_month = m
+              for d_idx, day in enumerate(week["contributionDays"]):
+                  y = top_pad + d_idx * step
+                  c = colors_map.get(day["color"].lower(), day["color"])
+                  svg.append(f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="2" ry="2" fill="{c}" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>')
+
+          svg.append('<text x="0" y="42">Mon</text>')
+          svg.append('<text x="0" y="68">Wed</text>')
+          svg.append('<text x="0" y="94">Fri</text>')
+          svg.append('</svg>')
+
+          with open("contributions.svg", "w") as f:
+              f.write("\n".join(svg))
+          EOF
+
+      - name: Commit generated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add contributions.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update contribution graph" && git push)
