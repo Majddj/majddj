@@ -73,7 +73,7 @@ interests:
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=nodejs,postgres,mongodb,mysql,sqlite&theme=dark&perline=8" />
+<img src="https://skillicons.dev/icons?i=nodejs,mongodb,mysql,sqlite&theme=dark&perline=8" />
 
 </div>
 
@@ -81,7 +81,7 @@ interests:
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=docker,linux,git,github,bash,vscode&theme=dark&perline=8" />
+<img src="https://skillicons.dev/icons?i=docker,git,github,bash,vscode&theme=dark&perline=8" />
 
 </div>
 
