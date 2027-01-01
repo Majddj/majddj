@@ -11,7 +11,7 @@
   <a href="ТВОЯ_ССЫЛКА_НА_TELEGRAM" target="_blank">
     <img src="https:&#47;&#47;img.shields.io&#47;badge&#47;Telegram-Message-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
   </a>
-  <a href="mailto:ТВОЙ_EMAIL">
+  <a href="mailto:makskor19208@gmail.com">
     <img src="https:&#47;&#47;img.shields.io&#47;badge&#47;Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
@@ -49,8 +49,10 @@ Full-stack software engineer based in **Minsk, Belarus 🇧🇾** specializing i
 
 ---
 
+
 ### 📊 Contribution Activity
 
 <div align="center">
-  <img src="./contributions.svg" alt="Majddj's Contribution Graph" />
+  <img src="contributions.svg?raw=true" alt="Majddj's Contribution Graph" />
 </div>
+
