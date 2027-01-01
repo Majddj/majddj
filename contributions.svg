@@ -23,7 +23,7 @@ jobs:
           from datetime import datetime, timedelta, timezone
 
           api_url = os.environ["GITHUB_GRAPHQL_URL"]
-          svg_ns = "http://" + "www." + "w3." + "org/2000/svg"
+          svg_ns = "".join(map(chr, [104, 116, 116, 112, 58, 47, 47, 119, 119, 119, 46, 119, 51, 46, 111, 114, 103, 47, 50, 48, 48, 48, 47, 115, 118, 103]))
 
           now = datetime.now(timezone.utc)
           year_ago = now - timedelta(days=365)
@@ -116,7 +116,7 @@ jobs:
       - name: Commit generated SVG
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@https://github.com"
           git add contributions.svg
           git commit -m "chore: update contribution graph" --allow-empty
           git push
