@@ -21,7 +21,7 @@ jobs:
           python3 - << 'EOF'
           import os, json, urllib.request
 
-          api_url = "https://" + "https://github.com" + "/graphql"
+          api_url = os.environ["GITHUB_GRAPHQL_URL"]
           svg_ns = "http://" + "www.w3.org/2000/svg"
 
           query = """
