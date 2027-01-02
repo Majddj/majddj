@@ -374,7 +374,7 @@
 <rect x="693" y="33" width="10" height="10" rx="2" ry="2" fill="#ebedf0" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <rect x="693" y="46" width="10" height="10" rx="2" ry="2" fill="#ebedf0" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <rect x="693" y="59" width="10" height="10" rx="2" ry="2" fill="#ebedf0" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
-<rect x="693" y="72" width="10" height="10" rx="2" ry="2" fill="#30a14e" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
+<rect x="693" y="72" width="10" height="10" rx="2" ry="2" fill="#40c463" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <rect x="693" y="85" width="10" height="10" rx="2" ry="2" fill="#40c463" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <rect x="693" y="98" width="10" height="10" rx="2" ry="2" fill="#9be9a8" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <rect x="706" y="20" width="10" height="10" rx="2" ry="2" fill="#ebedf0" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
@@ -383,6 +383,7 @@
 <rect x="706" y="59" width="10" height="10" rx="2" ry="2" fill="#ebedf0" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <rect x="706" y="72" width="10" height="10" rx="2" ry="2" fill="#9be9a8" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <rect x="706" y="85" width="10" height="10" rx="2" ry="2" fill="#216e39" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
+<rect x="706" y="98" width="10" height="10" rx="2" ry="2" fill="#ebedf0" stroke="rgba(27,31,35,0.06)" stroke-width="1"/>
 <text x="0" y="42">Mon</text>
 <text x="0" y="68">Wed</text>
 <text x="0" y="94">Fri</text>
